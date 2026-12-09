@@ -2,6 +2,18 @@
 
 Turn Psiphon 3's local SOCKS5 proxy into a VPN-like, system-wide tunnel on Windows, while keeping Psiphon's own traffic **outside** the tunnel so it can always reach its servers directly.
 
+## Quick Start
+
+Requires Windows 10/11, [Psiphon 3](https://psiphon.ca/), and `winget` (included with current Windows).
+
+1. **Set up Psiphon.** Open Psiphon 3, go to **Options → Local Proxy Ports**, set the **SOCKS port** to `1081`, then connect.
+2. **Get the files.** Clone or download this repo so `config.json` and `start-singbox.bat` are in the same folder.
+3. **Run the launcher.** Double-click `start-singbox.bat` and accept the admin (UAC) prompt. If sing-box isn't installed, the script installs it with `winget install sing-box`, then validates the config and starts the tunnel.
+4. **Verify.** Open an IP-check site in your browser. It should show Psiphon's exit IP, and `psiphon3.exe` keeps its own direct connection.
+5. **Stop.** Close the window or press **Ctrl+C**. Your normal network routes are restored automatically.
+
+> Always start and connect Psiphon **before** running the launcher. If you use a different SOCKS port, update `server_port` in `config.json` to match.
+
 ## Purpose
 
 Psiphon 3 exposes a local SOCKS/HTTP proxy, but only apps that support proxies use it. Tools like `tun2proxy` can create a virtual network adapter, but they send *all* traffic through the proxy, including Psiphon's own connections. That creates a routing loop, because Psiphon can't reach its servers through itself.
