@@ -17,7 +17,7 @@
     }
   ],
   "outbounds": [
-    { "type": "socks", "tag": "psiphon", "server": "127.0.0.1", "server_port": 6221, "version": "5" },
+    { "type": "socks", "tag": "psiphon", "server": "127.0.0.1", "server_port": 1081, "version": "5" },
     { "type": "direct", "tag": "direct" }
   ],
   "route": {
